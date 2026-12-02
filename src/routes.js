@@ -26,6 +26,14 @@ import {
 
 import { testErrorPage } from './controllers/errors.js';
 
+import {
+    showUserRegistrationForm,
+    processUserRegistrationForm,
+    showLoginForm,
+    processLoginForm,
+    processLogout
+} from './controllers/users.js'; 
+
 const router = express.Router();
 
 router.get('/', showHomePage);
@@ -78,5 +86,14 @@ router.get('/test-error', testErrorPage);
 
 // Route for individual project details
 router.get('/project/:id', showProjectDetailsPage);
+
+// User registration routes
+router.get('/register', showUserRegistrationForm);
+router.post('/register', processUserRegistrationForm);
+
+// User login routes
+router.get('/login', showLoginForm);
+router.post('/login', processLoginForm);
+router.get('/logout', processLogout);
 
 export default router;
