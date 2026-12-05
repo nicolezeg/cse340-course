@@ -34,6 +34,7 @@ import {
     processLogout,
     requireLogin,
     showDashboard,
+    showUsers,
     requireRole
 } from './controllers/users.js'; 
 
@@ -101,5 +102,8 @@ router.get('/logout', processLogout);
 
 // Dashboard route (protected)
 router.get('/dashboard', requireLogin, showDashboard); 
+
+// Route to display all registered users (admin only)
+router.get('/users', requireRole('admin'), showUsers);
 
 export default router;
